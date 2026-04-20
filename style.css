@@ -1,0 +1,410 @@
+/* ====================== SLIDER DOMINION ====================== */
+.carousel-wrapper {
+    width: 650px;
+    margin: auto;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 3px;
+}
+
+.carousel-inner {
+    display: flex;
+    transition: transform 0.5s ease;
+    height: 100%;
+}
+
+.carousel-item {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caption {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 14px 30px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+    color: #fff;
+    font-weight: 500;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255,255,255,0.25);
+    font-family: 'Roboto';
+    font-size: 25px;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 2rem;
+    border-radius: 5px;
+    z-index: 10;
+}
+
+.arrow.left { left: 10px; }
+.arrow.right { right: 10px; }
+
+.arrow:hover {
+    background: rgba(0,0,0,0.6);
+}
+
+.thumbnails {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 colonnes égales */
+    gap: 8px;
+    width: 100%;
+    padding: 10px 0;
+}
+
+.thumb {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0.6;
+    border: 2px solid transparent;
+    transition: 
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.thumb:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.thumb.active {
+    opacity: 1;
+    border-color: #ffffffaa;
+    box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.5);
+}
+
+/* ====================== CONTENEUR PRINCIPAL DETAILS ====================== */
+.character-layout {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* ====================== BLOC TEXTE GOLD ====================== */
+.char-textblock-gold {
+    position: relative;
+    flex: 1;
+    min-width: 340px;
+    padding: 30px 40px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #d4af37, #f7d774);
+}
+
+.char-textblock-gold::before {
+    content: "";
+    position: absolute;
+    inset: 4px;             
+    background: #f7f7f7;
+    z-index: 1;
+}
+
+.char-textblock-gold .char-textblock-title,
+.char-textblock-gold .char-textblock-content {
+    position: relative;
+    z-index: 2;
+}
+
+.char-textblock-gold .char-textblock-title {
+    margin: 0 0 20px 0;
+    font-size: 1.5em;
+    color: #2e2e2e;
+    font-weight: bold;
+    background: linear-gradient(135deg,#d4af37,#f7d774); padding: 5px 10px; border-radius: 3px;
+}
+
+/* Flèche GOLD */
+.char-textblock-gold::after {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 34px;
+    width: 0;
+    height: 0;
+    border-top: 16px solid transparent;
+    border-bottom: 16px solid transparent;
+    border-right: 24px solid #d4af37;
+    background: linear-gradient(135deg, #d4af37, #f7d774);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    z-index: 10;
+}
+
+.char-textblock-gold > :nth-child(3) {
+    position: relative;
+}
+.char-textblock-gold > :nth-child(3)::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 31px;
+    width: 0; height: 0;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-right: 20px solid rgba(0,0,0,0.25);
+    filter: blur(3px);
+    z-index: 9;
+}
+
+/* ====================== BLOC TEXTE SILVER ====================== */
+.char-textblock-silver {
+    position: relative;
+    flex: 1;
+    min-width: 340px;
+    padding: 30px 40px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+}
+
+.char-textblock-silver::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: #f7f7f7;
+    z-index: 1;
+}
+
+.char-textblock-silver .char-textblock-title,
+.char-textblock-silver .char-textblock-content {
+    position: relative;
+    z-index: 2;
+    border: none;
+}
+
+.char-textblock-silver .char-textblock-title {
+    margin: 0 0 20px 0;
+    font-size: 1.5em;
+    color: #2e2e2e;
+    font-weight: bold;
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8); 
+    padding: 5px 10px; 
+    border-radius: 3px;
+}
+
+.char-textblock-silver::after {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 34px;
+    width: 0; height: 0;
+    border-top: 16px solid transparent;
+    border-bottom: 16px solid transparent;
+    border-right: 24px solid #c0c0c0;
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    z-index: 10;
+}
+
+.char-textblock-silver > :nth-child(3)::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 31px;
+    width: 0; height: 0;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-right: 20px solid rgba(0,0,0,0.25);
+    filter: blur(3px);
+    z-index: 9;
+}
+
+.charchamp-gold { display: inline-block; background: linear-gradient(135deg,#d4af37,#f7d774); width: 100px; height: 10px; border-radius: 3px; text-transform: uppercase; margin-right: 5px; }
+
+.charchamp-silver { display: inline-block; background: linear-gradient(135deg, #c0c0c0, #e8e8e8); width: 100px; height: 10px; border-radius: 3px; text-transform: uppercase; margin-right: 5px; }
+
+/****************** PREDEFS **********************/
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 780px;
+    margin: 40px auto;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+.charcard {
+    width: 150px;
+    position: relative;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.charcard:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.25);
+}
+
+.image-wrapper {
+    width: 150px;
+    height: 200px;
+    position: relative;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 4px solid transparent;
+    border-radius: 6px;
+}
+
+/* Cadre OR */
+.charcard[data-rank="or"] .image-wrapper::before {
+    border-image: linear-gradient(135deg, #d4af37, #f7d774) 1;
+}
+
+/* Cadre ARGENT */
+.charcard[data-rank="argent"] .image-wrapper::before {
+    border-image: linear-gradient(135deg, #c0c0c0, #e8e8e8) 1;
+}
+
+.charbadge {
+    position: absolute;
+    top: 10px;
+    right: -6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 8px 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: white;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* Texte du badge */
+.charcard[data-rank] .charbadge::before {
+    content: attr(data-rank);
+}
+
+/* Effet brillant */
+.charbadge::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0.6) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    transform: skewX(-20deg);
+    animation: shine 2.2s infinite;
+    opacity: 0.8;
+}
+
+@keyframes shine {
+    0% { left: -120%; }
+    100% { left: 140%; }
+}
+
+/* Badge OR */
+.charcard[data-rank="or"] .charbadge {
+    background: linear-gradient(135deg, #d4af37, #f7d774);
+    color: #3a2a00;
+}
+
+/* Badge ARGENT */
+.charcard[data-rank="argent"] .charbadge {
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+    color: #2e2e2e;
+}
+
+.card-info {
+    padding: 12px;
+    background: #f7f7f7;
+    text-align: center;
+    border-top: 1px solid #ddd;
+}
+
+.card-info h4 {
+    font-size: 16px;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    border: none;
+    font-family: 'Roboto';
+}
+  
+.card-info p {
+    margin: 3px 0;
+    font-size: 14px;
+    color: #444;
+}
+
+.label-rs {
+    font-size: 12px;
+    font-weight: 600;
+    color: #777;
+    text-transform: uppercase;
+    display: block;
+}
+
+.charcard[data-rank="or"] .class-label {
+    background: linear-gradient(135deg, #d4af37, #f7d774);
+    color: #3a2a00;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.charcard[data-rank="argent"] .class-label {
+    background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+    color: #2e2e2e;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* GOLD SILVER PNJ */
+.character-layout h2 { border: none; }
+.gold-silverchp { color: #3a2a00; font-weight: 700; font-size: 15px; color: #777; }
